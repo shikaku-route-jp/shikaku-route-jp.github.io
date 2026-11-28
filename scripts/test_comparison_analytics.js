@@ -16,7 +16,8 @@ test("all candidates compare with official links and no invented fees", () => {
   const {api, items} = compareEnvironment();
   for (const item of items) {
     const table = api.build([item]);
-    assert.match(table, /公式の条件・料金/);
+    assert.match(table, /受験・受講条件/);
+    assert.match(table, /受験料・受講料/);
     assert.match(table, /scope="col"/);
     if (!["FP3級", "G検定", "危険物取扱者 乙種第4類", "宅地建物取引士", "ITパスポート", "基本情報技術者"].includes(item.name)) assert.match(table, /未掲載/);
   }

@@ -77,7 +77,7 @@ test('a later non-tied result clears earlier tie cards',()=>{
 });
 test('matching reasons describe the answer conditions without an aptitude percentage',()=>{
  const {api}=boot();const q=api.qualifications.find(q=>q.name==='日商簿記3級');
- assert.deepEqual(Array.from(api.matchesFor(q,answers)),['興味の分野','取得の目的','得意に近い作業','希望の働き方','希望の学習期間']);
+ assert.deepEqual(Array.from(api.matchesFor(q,answers)),['興味の分野','取得の目的','得意に近い作業','希望の働き方','希望の学習期間','選択した勉強時間を考慮','好きな分野との一致']);
  assert.doesNotMatch(html,/id="matchPercent"|適合度\s*<span/);
 });
 test('question progress, selection, previous and restart stay in sync',()=>{
@@ -103,16 +103,16 @@ test('official links cover every qualification and broad qualification groups ar
  assert.match(api.renderExamInfo({name:'医療事務'}),/実施団体の例/);
  assert.match(api.renderExamInfo({name:'税理士'}),/公式情報/);
 });
-test('past fixed exam dates are not shown as upcoming and CBT labels do not expire monthly',()=>{
+test('fixed exam dates use the published next session and expire after that date; CBT labels do not expire monthly',()=>{
  const {api}=boot();
  const fp=api.qualifications.find(q=>q.name==='FP3級');
- const fixed=api.qualifications.find(q=>q.name==='行政書士');
+ const fixed=api.qualifications.find(q=>q.name==='日商簿記1級');
  assert.match(api.directoryMarkup([fp],'2026-11-01'),/CBT：休止期間を除き実施/);
  assert.doesNotMatch(api.directoryMarkup([fp],'2026-11-01'),/10月31日/);
- assert.match(api.directoryMarkup([fixed],'2026-11-08'),/2026年11月8日/);
- assert.match(api.directoryMarkup([fixed],'2026-11-09'),/日程は終了/);
- assert.match(api.renderExamInfo(fixed,'2026-11-09'),/公表済みの日程（終了）/);
- assert.match(api.renderExamInfo(fixed,'2026-11-09'),/次回日程は公式サイト/);
+ assert.match(api.directoryMarkup([fixed],'2026-11-28'),/2027年6月13日（日）/);
+ assert.match(api.directoryMarkup([fixed],'2027-06-14'),/公表済み日程は終了/);
+ assert.match(api.renderExamInfo(fixed,'2027-06-14'),/公表済みの日程（終了）/);
+ assert.match(api.renderExamInfo(fixed,'2027-06-14'),/次回日程は公式サイト/);
 });
 test('valid answers always yield finite ordered scores without mutating caller answers',()=>{
  const {api}=boot();let seed=12345;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/2**32};

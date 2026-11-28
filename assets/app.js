@@ -159,12 +159,44 @@ function getRankings(){return QUALIFICATIONS.map(item=>({...item,score:scoreQual
 function qualificationByName(name){return QUALIFICATIONS.find(x=>x.name===name)}
 function matchedConditions(item){
  const matches=[];
- if((state.answers.interests||[]).includes(item.category))matches.push("興味の分野");
- if(item.goals.includes(valueOf("goal")))matches.push("取得の目的");
- if(item.strengths.includes(valueOf("strength")))matches.push("得意に近い作業");
- if(item.work.includes(valueOf("work")))matches.push("希望の働き方");
- if(item.months<=Number(valueOf("period",8)))matches.push("希望の学習期間");
- if(valueOf("priority")==="national"&&item.national)matches.push("国家資格を重視");
+ const interests=state.answers.interests||[];
+ const goal=valueOf("goal");
+ const strength=valueOf("strength");
+ const work=valueOf("work");
+ const study=Number(valueOf("study",2));
+ const maxMonths=Number(valueOf("period",8));
+ const difficulty=Number(valueOf("difficulty",2));
+ const language=Number(valueOf("language",1));
+ const digital=Number(valueOf("digital",1));
+ const priority=valueOf("priority");
+ const relatedInterest=(interests.includes("finance")&&item.tags.includes("finance"))||
+  (interests.includes("law")&&item.tags.includes("rules"))||
+  (interests.includes("it")&&item.tags.includes("digital"))||
+  (interests.includes("creative")&&item.tags.includes("digital"))||
+  (interests.includes("health")&&item.tags.includes("people"))||
+  (interests.includes("global")&&item.tags.includes("global"))||
+  (interests.includes("technical")&&item.tags.includes("field"));
+ if(interests.includes(item.category))matches.push("興味の分野");
+ else if(relatedInterest)matches.push("関連する分野");
+ if(item.goals.includes(goal))matches.push("取得の目的");
+ if(item.strengths.includes(strength))matches.push("得意に近い作業");
+ if(item.work.includes(work))matches.push("希望の働き方");
+ if(item.months<=maxMonths)matches.push("希望の学習期間");
+ const studyLevel=[0,1.5,2.5,3.5,5][study]||2.5;
+ if(Math.abs(item.level-studyLevel)<=1.5)matches.push("選択した勉強時間を考慮");
+ const targetLevel=difficulty===1?1.5:difficulty===2?2.7:difficulty===3?3.8:4.8;
+ if(Math.abs(item.level-targetLevel)<=1.5)matches.push("希望する難易度");
+ const langHeavy=item.tags.some(t=>["english","chinese","global","trade"].includes(t));
+ if(langHeavy&&language===2)matches.push("語学を強みにできる");
+ else if(langHeavy&&language===1)matches.push("語学を学ぶ意欲");
+ const digitalHeavy=item.tags.some(t=>["digital","programming","data","ai","cloud","network","web"].includes(t));
+ if(digitalHeavy&&digital>=1)matches.push("IT・デジタルへの関心");
+ if(priority==="quick"&&item.months<=3)matches.push("短期間での取得を重視");
+ if(priority==="employability"&&["非常に高い","高"].includes(item.utility))matches.push("求人・実務とのつながり");
+ if(priority==="income"&&item.level>=3)matches.push("収入・市場価値を重視");
+ if(priority==="independence"&&item.goals.includes("independence"))matches.push("独立・開業との相性");
+ if(priority==="national"&&item.national)matches.push("国家資格を重視");
+ if(priority==="interest"&&interests.includes(item.category))matches.push("好きな分野との一致");
  return matches;
 }
 function rankingGroups(ranked,limit=5){
