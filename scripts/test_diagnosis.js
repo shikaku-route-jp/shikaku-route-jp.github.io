@@ -77,8 +77,19 @@ test('a later non-tied result clears earlier tie cards',()=>{
 });
 test('matching reasons describe the answer conditions without an aptitude percentage',()=>{
  const {api}=boot();const q=api.qualifications.find(q=>q.name==='日商簿記3級');
- assert.deepEqual(Array.from(api.matchesFor(q,answers)),['興味の分野','取得の目的','得意に近い作業','希望の働き方','希望の学習期間','選択した勉強時間を考慮','好きな分野との一致']);
+ assert.deepEqual(Array.from(api.matchesFor(q,answers)),['興味の分野','取得の目的','得意に近い作業','希望の働き方','希望の学習期間','好きな分野との一致']);
  assert.doesNotMatch(html,/id="matchPercent"|適合度\s*<span/);
+});
+test('study time affects the study plan but does not change aptitude scores',()=>{
+ const {api}=boot();
+ const baseline=api.rankingsFor({...answers,study:[0]}).map(q=>[q.name,q.score]);
+ for(const hours of [1,2,3,4]){
+  const changed=api.rankingsFor({...answers,study:[hours]}).map(q=>[q.name,q.score]);
+  assert.deepEqual(changed,baseline,'study-time choice must not alter qualification ranking');
+ }
+ const easier=api.rankingsFor({...answers,difficulty:[1]}).map(q=>[q.name,q.score]);
+ const harder=api.rankingsFor({...answers,difficulty:[4]}).map(q=>[q.name,q.score]);
+ assert.notDeepEqual(easier,harder,'difficulty preference must still influence qualification ranking');
 });
 test('question progress, selection, previous and restart stay in sync',()=>{
  const {nodes,shell}=boot();assert.equal(nodes.get('quizProgress').getAttribute('aria-valuenow'),'1');
