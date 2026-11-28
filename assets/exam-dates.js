@@ -22,12 +22,12 @@
     },
     "日商簿記1級": {
       type: "fixed",
-      next: "2026-11-15",
-      label: "2026年11月15日（日）",
+      next: "2027-06-13",
+      label: "2027年6月13日（日）",
       application: "申込期間は受験地の商工会議所で確認",
-      note: "第174回統一試験。",
-      url: "https://www.kentei.ne.jp/calendar_2026",
-      verified: "2026-10-05"
+      note: "第176回統一試験。申込期間・会場は受験地の商工会議所で確認してください。",
+      url: "https://www.kentei.ne.jp/calendar_2027",
+      verified: "2026-11-28"
     },
     "日商簿記2級": {
       type: "cbt",
