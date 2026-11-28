@@ -77,7 +77,7 @@ test('a later non-tied result clears earlier tie cards',()=>{
 });
 test('matching reasons describe the answer conditions without an aptitude percentage',()=>{
  const {api}=boot();const q=api.qualifications.find(q=>q.name==='日商簿記3級');
- assert.deepEqual(Array.from(api.matchesFor(q,answers)),['興味の分野','取得の目的','得意に近い作業','希望の働き方','希望の学習期間']);
+ assert.deepEqual(Array.from(api.matchesFor(q,answers)),['興味の分野','取得の目的','得意に近い作業','希望の働き方','希望の学習期間','選択した勉強時間を考慮','好きな分野との一致']);
  assert.doesNotMatch(html,/id="matchPercent"|適合度\s*<span/);
 });
 test('question progress, selection, previous and restart stay in sync',()=>{
