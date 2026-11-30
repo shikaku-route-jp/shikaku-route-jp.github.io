@@ -43,6 +43,8 @@ test("dashboard accepts both compact links and links created by the previous sha
   const end = dashboard.indexOf("function saveResult", start);
   assert.ok(start >= 0 && end > start);
   const readerContext = vm.createContext({URLSearchParams, location: {search: ""}});
+  const codecStart = dashboard.indexOf("function encodeShareToken");
+  vm.runInContext(dashboard.slice(codecStart, start), readerContext);
   vm.runInContext(dashboard.slice(start, end) + "\nglobalThis.readShared = sharedFromURL;", readerContext);
   const compact = {v: 1, t: "共有結果", c: [["FP3級", 90, 2, "家計のお金を学ぶ"]]};
   const token = vm.runInContext("encodeShareToken(" + JSON.stringify(compact).replace(/\\/g, "\\\\").replace(/'/g, "\\'") + ")", context);
