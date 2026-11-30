@@ -16,6 +16,7 @@ python scripts/validate_site.py
 python scripts/check_exam_dates.py
 python -m unittest discover -s scripts -p 'test_metadata.py'
 node --test scripts/test_diagnosis.js scripts/test_yoji.js scripts/test_learning_guide.js
+node --test scripts/test_share_urls.js
 node --test scripts/test_comparison_analytics.js
 node --test scripts/test_study.js scripts/test_planner.js
 ```
