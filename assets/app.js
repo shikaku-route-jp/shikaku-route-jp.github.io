@@ -229,7 +229,38 @@ function renderExamInfo(item,today=examToday()){
 }
 function resultText(result){const names=result.topTies.map(x=>x.name).join(" ／ ");return `資格ルート診断の候補：${names}${result.topTies.length>1?"（同率1位）":""}`}
 function diagnosisShareData(result){const candidates=(result.ranked||[]).slice(0,5).map(item=>({name:item.name,score:Number.isFinite(item.score)?item.score:null,months:Number.isFinite(item.months)?item.months:null,desc:item.desc||""}));return {summary:resultText(result),candidates}}
-function diagnosisShareUrl(result){const url=new URL("dashboard.html",location.href);url.searchParams.set("shared",encodeURIComponent(JSON.stringify(diagnosisShareData(result))));return url.toString()}
+
+function encodeShareToken(value){
+ const binary=unescape(encodeURIComponent(JSON.stringify(value)));
+ const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+ let output="";
+ for(let i=0;i<binary.length;i+=3){
+  const a=binary.charCodeAt(i),hasB=i+1<binary.length,hasC=i+2<binary.length;
+  const b=hasB?binary.charCodeAt(i+1):0,c=hasC?binary.charCodeAt(i+2):0;
+  output+=alphabet[a>>2]+alphabet[((a&3)<<4)|(b>>4)]+(hasB?alphabet[((b&15)<<2)|(c>>6)]:"=")+(hasC?alphabet[c&63]:"=");
+ }
+ return output.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeShareToken(token){
+ const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+ let input=String(token||"").replace(/-/g,"+").replace(/_/g,"/");
+ while(input.length%4)input+="=";
+ let binary="";
+ for(let i=0;i<input.length;i+=4){
+  const a=alphabet.indexOf(input[i]),b=alphabet.indexOf(input[i+1]),c=input[i+2]==="="?0:alphabet.indexOf(input[i+2]),d=input[i+3]==="="?0:alphabet.indexOf(input[i+3]);
+  if(a<0||b<0||c<0||d<0)throw new Error("Invalid share token");
+  binary+=String.fromCharCode((a<<2)|(b>>4));
+  if(input[i+2]!=="=")binary+=String.fromCharCode(((b&15)<<4)|(c>>2));
+  if(input[i+3]!=="=")binary+=String.fromCharCode(((c&3)<<6)|d);
+ }
+ const encoded=Array.from(binary,ch=>"%"+ch.charCodeAt(0).toString(16).padStart(2,"0")).join("");
+ return JSON.parse(decodeURIComponent(encoded));
+}
+function compactShareData(value){
+ return {v:1,t:String(value.summary||"共有された資格診断結果"),c:(value.candidates||[]).slice(0,5).map(c=>[String(c.name||""),Number.isFinite(c.score)?c.score:null,Number.isFinite(c.months)?c.months:null,String(c.desc||"")])};
+}
+
+function diagnosisShareUrl(result){const url=new URL("dashboard.html",location.href);url.searchParams.set("s",encodeShareToken(compactShareData(diagnosisShareData(result))));return url.toString()}
 
 function showResult(){
  const ranked=getRankings();const main=ranked[0];const topTies=ranked.filter(x=>x.score===main.score);const route=routeFor(main);const matches=matchedConditions(main);
