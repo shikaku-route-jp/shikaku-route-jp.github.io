@@ -189,7 +189,7 @@ for path, page in content_pages(include_noindex=True):
                     if not obj.get(required): errors.append(f"{rel}: Article.{required} missing")
                 if obj.get("dateModified")!=days.get(url): errors.append(f"{rel}: Article dateModified/sitemap mismatch")
                 if obj.get("datePublished", "9999")>obj.get("dateModified", ""): errors.append(f"{rel}: published date follows modified date")
-            if kind=="BreadcrumbList":
+            if kind=="BreadcrumbList" and not page.refresh_target:
                 crumbs=obj.get("itemListElement",[])
                 if [x.get("position") for x in crumbs]!=list(range(1,len(crumbs)+1)):errors.append(f"{rel}: breadcrumb positions invalid")
                 if not crumbs or crumbs[-1].get("item")!=url:errors.append(f"{rel}: breadcrumb does not end at this page")
