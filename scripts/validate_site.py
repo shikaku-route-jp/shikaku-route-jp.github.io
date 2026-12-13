@@ -83,7 +83,7 @@ if question_count != 10:
 # 3) Article index / sitemap integrity
 article_index = (ROOT / "articles/index.html").read_text(encoding="utf-8")
 card_files = re.findall(r'class="article-card" href="([^"]+\.html)"', article_index)
-article_files = sorted(p.name for p in (ROOT / "articles").glob("*.html") if p.name != "index.html")
+article_files = sorted(p.name for p in (ROOT / "articles").glob("*.html") if p.name != "index.html" and not Page(p.read_text(encoding="utf-8")).refresh_target)
 if sorted(card_files) != article_files:
     missing_cards = sorted(set(article_files) - set(card_files))
     broken_cards = sorted(set(card_files) - set(article_files))
@@ -174,7 +174,7 @@ for path, page in content_pages(include_noindex=True):
             if parsed > datetime.now(JST).date(): errors.append(f"{rel}: lastmod is in the future")
             if days[url] != modified_day(path): errors.append(f"{rel}: sitemap lastmod is stale relative to Git")
         except (ValueError,TypeError): errors.append(f"{rel}: invalid sitemap lastmod")
-    article = path.parent.name == "articles" and path.name != "index.html"
+    article = path.parent.name == "articles" and path.name != "index.html" and not page.refresh_target
     types = []
     for raw in page.jsonld:
         try:
