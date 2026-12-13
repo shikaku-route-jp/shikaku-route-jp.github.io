@@ -80,6 +80,7 @@ question_count = len(re.findall(r'\{key:"', question_block.group(1))) if questio
 if question_count != 10:
     errors.append(f"question count changed: {question_count} (expected 10)")
 
+# 3) Article index / sitemap integrity (migration redirects are intentionally excluded)
 # 3) Article index / sitemap integrity
 article_index = (ROOT / "articles/index.html").read_text(encoding="utf-8")
 card_files = re.findall(r'class="article-card" href="([^"]+\.html)"', article_index)
