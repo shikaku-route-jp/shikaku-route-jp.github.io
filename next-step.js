@@ -1,4 +1,4 @@
-/* 資格ルート診断：診断結果の「次の1手」表示
+/* 資格診断ルート：診断結果の「次の1手」表示
  * 使い方（index.html に貼るだけ）:
  *   1. 診断結果のセクションに <div id="next-step"></div> を置く
  *   2. このファイルを読み込む: <script src="/next-step.js" defer></script>

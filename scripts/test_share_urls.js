@@ -27,7 +27,7 @@ test("compact share token round-trips Japanese text and is shorter than a percen
   const context = codecContext(app, "function diagnosisShareUrl");
   const value = {
     v: 1,
-    t: "資格ルート診断の候補：日商簿記3級 ／ ITパスポート",
+    t: "資格診断ルートの候補：日商簿記3級 ／ ITパスポート",
     c: [["日商簿記3級", 91, 3, "会社のお金の流れを学ぶ"], ["ITパスポート", 88, 2, "ITの共通知識を整理する"]]
   };
   context.value = value;
