@@ -85,7 +85,7 @@ def render(path, page, published):
         text=re.sub(r'\s*</head>', '\n<!-- site-analytics:start --><script src="/assets/analytics-config.js" defer></script><script src="/assets/analytics.js" defer></script><!-- site-analytics:end --></head>', text, count=1)
     text = re.sub(r'\s*<meta\s+(?:name|property)=["\'](?:og:[^"\']+|twitter:[^"\']+)["\'][^>]*>', '', text, flags=re.I)
     text = re.sub(r'\s*<link\s+rel=["\'](?:icon|shortcut icon|apple-touch-icon)["\'][^>]*>', '', text, flags=re.I)
-    is_article = path.parent.name == 'articles' and path.name != 'index.html'
+    is_article = path.parent.name == 'articles' and path.name != 'index.html' and not page.refresh_target
     day = modified_day(path)
     text = re.sub(UPDATED_DATE, lambda m:m[1]+f'{int(day[:4])}年{int(day[5:7])}月{int(day[8:])}日', text)
     def schema(match):
