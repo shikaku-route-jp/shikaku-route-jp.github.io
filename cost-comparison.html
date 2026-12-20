@@ -3,45 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>資格のコスパ比較｜受験料・期間・難易度で比べる｜資格診断ルート</title>
-<meta name="description" content="人気8資格を受験料・学習期間・難易度で比べる表です。受験料は2026年12月1日確認時点。教材費は含みません。自分の合計は plan.html の費用比較で計算できます。">
+<title>資格のコスパ比較｜受験料＋教材費・期間・難易度で比べる｜資格診断ルート</title>
+<meta name="description" content="代表的な8資格を受験料・教材費の目安・合計・合格率・学習期間・難易度で比べる表です。受験料は2026年12月1日、教材費は2026年12月20日確認時点の独学前提の目安です。">
+<link rel="canonical" href="https://shikaku-route-jp.github.io/cost-comparison.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="資格のコスパ比較｜受験料＋教材費・期間・難易度で比べる">
+<meta property="og:description" content="代表的な8資格を、受験料と教材費の合計・合格率・学習期間・難易度で比べられます。">
+<meta property="og:url" content="https://shikaku-route-jp.github.io/cost-comparison.html">
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragana Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#1a1a1a;line-height:1.7;background:#fff}
   main{max-width:920px;margin:0 auto;padding:20px 16px 64px}
   a{color:#0b5e6b}
+  :focus-visible{outline:3px solid #0b5e6b;outline-offset:2px}
   .kicker{font-size:12px;letter-spacing:.12em;color:#666;margin:0}
   h1{font-size:26px;line-height:1.35;margin:8px 0 12px}
   .lead{margin:0 0 20px}
   .note{background:#f2f7f7;border:1px solid #d6e6e6;border-radius:10px;padding:14px 16px;margin:20px 0;font-size:14px}
+  .warn{background:#fff6e5;border-color:#f0d9a8}
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
   .filters button{padding:8px 12px;border:1px solid #0b5e6b;background:#fff;color:#0b5e6b;border-radius:999px;font-size:14px;cursor:pointer}
   .filters button[aria-pressed="true"]{background:#0b5e6b;color:#fff}
-  .sorts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-  .sorts button{padding:8px 12px;border:1px solid #ccc;background:#fff;border-radius:8px;font-size:14px;cursor:pointer}
+  .sorts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+  .sorts button{padding:8px 12px;border:1px solid #767676;background:#fff;border-radius:8px;font-size:14px;cursor:pointer}
+  .sorts button[aria-pressed="true"]{border-color:#0b5e6b;background:#e3f0f0;font-weight:700}
+  #status{font-size:13px;color:#444;margin:0 0 8px}
   .table-wrap{overflow-x:auto;border:1px solid #ddd;border-radius:10px}
-  table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+  table{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px}
   th,td{padding:12px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
   th{background:#f7f7f7;white-space:nowrap}
+  th:first-child,td:first-child{position:sticky;left:0;z-index:1;background:#fff;min-width:150px;box-shadow:1px 0 0 #ddd}
+  th:first-child{background:#f7f7f7}
   td.fee{font-weight:700;white-space:nowrap}
+  td.total{font-weight:700;white-space:nowrap;background:#f2f7f7}
+  td.rate{white-space:nowrap}
+  caption{text-align:left;font-size:13px;color:#444;padding:10px}
   .tag{display:inline-block;background:#eef3f3;border-radius:999px;padding:2px 8px;font-size:12px;margin-right:4px}
-  .next{font-size:13px;color:#444}
+  .tag.stop{background:#fff1d6}
+  .src{font-size:12px}
+  .next{font-size:13px;color:#444;min-width:200px}
   h2{font-size:20px;margin:36px 0 12px}
-  ul{padding-left:20px}
+  details{margin:12px 0;font-size:14px}
+  summary{cursor:pointer;font-weight:700}
+  details ul{margin:8px 0}
   .back{margin-top:32px;font-size:14px}
   @media (max-width:600px){h1{font-size:22px}}
 </style>
 </head>
 <body>
 <main>
-<p class="kicker">COST COMPARISON / コスパ比較</p>
-<h1>資格のコスパ比較<br>受験料・期間・難易度で比べる</h1>
-<p class="lead">まずは受験料の安い順に並べました。教材費・交通費は含みません。自分の合計を知りたい人は、<a href="/plan.html">学習計画・費用比較ページ</a>で受験料＋教材費＋講座費を入れて計算できます。</p>
-
-<div class="note">
-<strong>読み方：</strong>「受験料」は1回で合格したときの金額です。不合格で受け直すと、その都度かかります。学習期間・難易度は当サイトの目安です。料金は変わることがあるので、申し込む前に必ず公式サイトで確認してください。
+<p class="kicker">コスパ比較</p>
+<h1>資格のコスパ比較<br>受験料＋教材費・期間・難易度で比べる</h1>
+<p class="lead">独学でテキスト＋問題集を買う前提で、受験料に教材費の目安を足した合計も比べられます。交通費・講座費は含みません。講座費まで入れた合計は、<a href="plan.html">学習計画・費用比較ページ</a>で計算できます。</p>
+<div class="note warn" role="note">
+<strong>ITパスポート・基本情報技術者を受ける人へ：</strong>IPAのシステム入れ替えのため、この2試験（CBT）は2026年12月28日から一時休止し、再開は2027年1月下旬の予定です（<a href="https://www.ipa.go.jp/shiken/2026/cbt-202701-yotei.html" rel="noopener">IPAのお知らせ</a>）。2027年度は試験制度の見直しも検討されているため、受ける時期によって範囲や受験料が変わるかもしれません。
 </div>
-
+<div class="note">
+<strong>読み方：</strong>「受験料」は1回で合格したときの金額で、不合格で受け直すとその都度かかります。「教材費の目安」は独学で代表的なテキスト＋問題集を新品で買う場合の範囲で、1冊完結型・中古・電子書籍・無料教材なら下がります。「合格率」は公式に公表された値が確認できたものだけ載せています。学習期間と難易度は、合格率や学習期間をもとにした当サイトの目安です。料金は変わることがあるので、申し込む前に必ず公式サイトで確認してください。
+</div>
 <div class="filters" role="group" aria-label="目的で絞り込む">
   <button type="button" data-filter="all" aria-pressed="true">すべて</button>
   <button type="button" data-filter="job" aria-pressed="false">就活・事務</button>
@@ -49,119 +69,134 @@
   <button type="button" data-filter="money" aria-pressed="false">お金・不動産</button>
   <button type="button" data-filter="language" aria-pressed="false">語学・旅行</button>
 </div>
-
-<div class="sorts">
-  <button type="button" data-sort="fee">受験料が安い順</button>
-  <button type="button" data-sort="months">期間が短い順</button>
-  <button type="button" data-sort="level">難易度が低い順</button>
+<div class="sorts" role="group" aria-label="並び替え">
+  <button type="button" data-sort="default" aria-pressed="true">もとの順</button>
+  <button type="button" data-sort="fee" aria-pressed="false">受験料が安い順</button>
+  <button type="button" data-sort="total" aria-pressed="false">合計目安が安い順</button>
+  <button type="button" data-sort="months" aria-pressed="false">期間が短い順</button>
+  <button type="button" data-sort="level" aria-pressed="false">難易度が低い順</button>
 </div>
-
+<p id="status" aria-live="polite">8件を表示中（もとの順）</p>
 <div class="table-wrap">
 <table id="costTable">
+<caption>代表的な8資格の受験料、独学前提の教材費の目安、合計目安、合格率、学習期間、難易度の比較表。スマホでは横にスクロールできます（資格名は固定されます）。</caption>
 <thead>
-<tr><th>資格</th><th>受験料</th><th>学習期間の目安</th><th>難易度</th><th>次の1手</th><th>無料学習</th></tr>
+<tr><th scope="col">資格</th><th scope="col">受験料</th><th scope="col">教材費の目安<br><small>独学・テキスト＋問題集</small></th><th scope="col">受験料＋教材費<br>合計目安</th><th scope="col">合格率</th><th scope="col">学習期間の目安</th><th scope="col">難易度</th><th scope="col">次の1手</th><th scope="col">無料学習</th></tr>
 </thead>
 <tbody>
-<tr data-cat="it job" data-fee="7500" data-months="1.5" data-level="1">
-  <td><strong>ITパスポート</strong><br><span class="tag">国家試験</span><span class="tag">CBT・随時</span></td>
-  <td class="fee">7,500円</td><td>1〜2か月</td><td>●○○○○</td>
+<tr data-cat="it job" data-fee="7500" data-months="1.5" data-level="1" data-total="10500">
+  <th scope="row"><strong>ITパスポート</strong><br><span class="tag">国家試験</span><span class="tag stop">12/28〜休止</span><br><a class="src" href="https://www.ipa.go.jp/shiken/" rel="noopener">公式サイト</a></th>
+  <td class="fee">7,500円</td><td>約2,000〜4,000円</td><td class="total">約9,500〜11,500円</td><td class="rate">48.6%<br><small>令和7年度・IPA</small></td><td>1〜2か月</td><td><span role="img" aria-label="難易度1／5">●○○○○</span></td>
   <td class="next">基本情報技術者へ。ITの基礎を深めたい人向け。</td>
-  <td><a href="/study/">5問から試す</a></td>
+  <td><a href="study/" aria-label="ITパスポートを5問から試す">5問から試す</a></td>
 </tr>
-<tr data-cat="it" data-fee="7500" data-months="6" data-level="3">
-  <td><strong>基本情報技術者</strong><br><span class="tag">国家試験</span><span class="tag">CBT・随時</span></td>
-  <td class="fee">7,500円</td><td>半年程度</td><td>●●●○○</td>
+<tr data-cat="it" data-fee="7500" data-months="6" data-level="3" data-total="11500">
+  <th scope="row"><strong>基本情報技術者</strong><br><span class="tag">国家試験</span><span class="tag stop">12/28〜休止</span><br><a class="src" href="https://www.ipa.go.jp/shiken/" rel="noopener">公式サイト</a></th>
+  <td class="fee">7,500円</td><td>約3,000〜5,000円</td><td class="total">約10,500〜12,500円</td><td class="rate">38.3%<br><small>令和7年度・IPA</small></td><td>半年程度</td><td><span role="img" aria-label="難易度3／5">●●●○○</span></td>
   <td class="next">応用情報技術者へ。開発・運用の仕事を目指す人向け。</td>
-  <td>—</td>
+  <td>準備中</td>
 </tr>
-<tr data-cat="money job" data-fee="3300" data-months="1.5" data-level="1">
-  <td><strong>日商簿記3級</strong><br><span class="tag">ネット試験あり</span></td>
-  <td class="fee">3,300円</td><td>1〜2か月</td><td>●○○○○</td>
+<tr data-cat="money job" data-fee="3300" data-months="1.5" data-level="1" data-total="6550">
+  <th scope="row"><strong>日商簿記3級</strong><br><span class="tag">ネット試験あり</span><br><a class="src" href="https://www.kentei.ne.jp/" rel="noopener">公式サイト</a></th>
+  <td class="fee">3,300円</td><td>約2,000〜4,500円</td><td class="total">約5,300〜7,800円</td><td class="rate">40.8%<br><small>2025年度ネット試験・日本商工会議所</small></td><td>1〜2か月</td><td><span role="img" aria-label="難易度1／5">●○○○○</span></td>
   <td class="next">日商簿記2級へ。経理・財務の仕事を目指す人向け。</td>
-  <td><a href="/study/">5問から試す</a></td>
+  <td><a href="study/" aria-label="日商簿記3級を5問から試す">5問から試す</a></td>
 </tr>
-<tr data-cat="money job" data-fee="8000" data-months="1.5" data-level="1">
-  <td><strong>FP3級</strong><br><span class="tag">国家検定</span><span class="tag">CBT・通年</span></td>
-  <td class="fee">8,000円<br><small>学科4,000円＋実技4,000円</small></td><td>1〜2か月</td><td>●○○○○</td>
+<tr data-cat="money job" data-fee="8000" data-months="1.5" data-level="1" data-total="11500">
+  <th scope="row"><strong>FP3級</strong><br><span class="tag">国家検定</span><span class="tag">CBT・通年</span><br><a class="src" href="https://www.jafp.or.jp/" rel="noopener">公式サイト</a></th>
+  <td class="fee">8,000円<br><small>学科4,000円＋実技4,000円</small></td><td>約3,000〜4,000円</td><td class="total">約11,000〜12,000円</td><td class="rate">学科86.4%・実技85.1%<br><small>2025年度・日本FP協会</small></td><td>1〜2か月</td><td><span role="img" aria-label="難易度1／5">●○○○○</span></td>
   <td class="next">FP2級へ。お金の知識を仕事に使いたい人向け。</td>
-  <td><a href="/study/">5問から試す</a></td>
+  <td><a href="study/" aria-label="FP3級を5問から試す">5問から試す</a></td>
 </tr>
-<tr data-cat="money" data-fee="8200" data-months="6" data-level="3">
-  <td><strong>宅地建物取引士</strong><br><span class="tag">国家資格</span><span class="tag">年1回・10月</span></td>
-  <td class="fee">8,200円</td><td>半年程度</td><td>●●●○○</td>
+<tr data-cat="money" data-fee="8200" data-months="6" data-level="4" data-total="14200">
+  <th scope="row"><strong>宅地建物取引士</strong><br><span class="tag">国家資格</span><span class="tag">年1回・10月</span><br><a class="src" href="https://www.retio.or.jp/" rel="noopener">公式サイト</a></th>
+  <td class="fee">8,200円</td><td>約5,000〜7,000円</td><td class="total">約13,200〜15,200円</td><td class="rate">18.7%<br><small>令和7年度・不動産適正取引推進機構</small></td><td>半年程度</td><td><span role="img" aria-label="難易度4／5">●●●●○</span></td>
   <td class="next">賃貸不動産経営管理士、管理業務主任者へ。不動産の仕事を広げたい人向け。</td>
-  <td><a href="/study/">5問から試す</a></td>
+  <td><a href="study/" aria-label="宅地建物取引士を5問から試す">5問から試す</a></td>
 </tr>
-<tr data-cat="language job" data-fee="7700" data-months="3.5" data-level="2">
-  <td><strong>TOEIC L&amp;R</strong><br><span class="tag">公開テスト</span></td>
-  <td class="fee">7,700円<br><small>紙の公式認定証ありは7,810円</small></td><td>3〜4か月</td><td>●●○○○</td>
+<tr data-cat="language job" data-fee="7810" data-months="3.5" data-level="2" data-total="11810">
+  <th scope="row"><strong>TOEIC L&amp;R</strong><br><span class="tag">公開テスト</span><br><a class="src" href="https://www.iibc-global.org/" rel="noopener">公式サイト</a></th>
+  <td class="fee">7,810円<br><small>リピート割引などは公式で確認</small></td><td>約3,000〜5,000円</td><td class="total">約10,810〜12,810円</td><td class="rate">なし<br><small>スコア制で合否はなし</small></td><td>3〜4か月</td><td><span role="img" aria-label="難易度2／5">●●○○○</span></td>
   <td class="next">目標スコアを決めて再受験、または英検準1級へ。</td>
-  <td>—</td>
+  <td>準備中</td>
 </tr>
-<tr data-cat="job" data-fee="12980" data-months="1.5" data-level="1">
-  <td><strong>MOS Excel Associate</strong><br><span class="tag">実技試験</span></td>
-  <td class="fee">12,980円<br><small>学生は9,680円</small></td><td>1〜2か月</td><td>●○○○○</td>
+<tr data-cat="job" data-fee="12980" data-months="1.5" data-level="1" data-total="15980">
+  <th scope="row"><strong>MOS Excel Associate</strong><br><span class="tag">実技試験</span><br><a class="src" href="https://mos.odyssey-com.co.jp/" rel="noopener">公式サイト</a></th>
+  <td class="fee">12,980円<br><small>学生は9,680円</small></td><td>約2,000〜4,000円</td><td class="total">約14,980〜16,980円</td><td class="rate">—<br><small>公式非公表</small></td><td>1〜2か月</td><td><span role="img" aria-label="難易度1／5">●○○○○</span></td>
   <td class="next">MOS Excel Expertへ。事務の仕事でExcelをよく使う人向け。</td>
-  <td>—</td>
+  <td>準備中</td>
 </tr>
-<tr data-cat="language" data-fee="5400" data-months="1.5" data-level="1">
-  <td><strong>世界遺産検定3級</strong><br><span class="tag">年4回</span></td>
-  <td class="fee">5,400円<br><small>会場試験。CBTは6,200円</small></td><td>1〜2か月</td><td>●○○○○</td>
+<tr data-cat="language" data-fee="5400" data-months="1.5" data-level="1" data-total="8150">
+  <th scope="row"><strong>世界遺産検定3級</strong><br><span class="tag">年4回</span><br><a class="src" href="https://www.sekaiisan.or.jp/" rel="noopener">公式サイト</a></th>
+  <td class="fee">5,400円<br><small>会場試験。CBTは6,200円</small></td><td>約2,000〜3,500円</td><td class="total">約7,400〜8,900円</td><td class="rate">認定率77.6%<br><small>2025年度・世界遺産アカデミー</small></td><td>1〜2か月</td><td><span role="img" aria-label="難易度1／5">●○○○○</span></td>
   <td class="next">世界遺産検定2級へ。旅行・観光の仕事に興味がある人向け。</td>
-  <td><a href="/study/">5問から試す</a></td>
+  <td><a href="study/" aria-label="世界遺産検定3級を5問から試す">5問から試す</a></td>
 </tr>
 </tbody>
 </table>
 </div>
-
-<h2>受験料が分かったら、講座費込みの合計で比べる</h2>
-<p>受験料だけだと、講座が高い資格を見落とします。独学か講座かで迷ったら、まず無料の5問を試して、解説の量を確認してから比べるのがおすすめです。</p>
+<h2>講座費込みで比べたいとき</h2>
+<p>受験料と教材費だけだと、講座が高い資格を見落とします。独学か講座かで迷ったら、まず無料の5問で解説の量を確かめてから比べてみてください。</p>
 <div class="note">
-<strong>次の1手：</strong><a href="/plan.html">学習計画・費用比較で、受験料＋教材費＋講座費の合計を計算する →</a><br>
+<a href="plan.html">学習計画・費用比較で、受験料＋教材費＋講座費の合計を計算する</a><br>
 通信講座の比較は、トップページの「教材選び」にあります。講座で学ぶ人は、視聴期限・質問対応・解約条件も一緒に確認してください。
 </div>
-
-<h2>安さだけで選ばないための3つの見方</h2>
-<ul>
-  <li><strong>1. 受験料＋教材費で見る。</strong>受験料が安くても、教材や講座が高い資格があります。合計は<a href="/plan.html">費用比較</a>で計算してください。</li>
-  <li><strong>2. 使う場面で見る。</strong>就活・事務ならMOSや簿記、ITならITパスポートや基本情報、お金ならFPというように、行きたい仕事から逆算すると迷いにくくなります。</li>
-  <li><strong>3. 次の1手で見る。</strong>3級のあとに2級がある資格は、続けやすい分だけ長く使えます。上の表の「次の1手」も一緒に見てください。</li>
-</ul>
-
+<h2>安さだけで選ばないために</h2>
+<p>合計目安は、上の表の「受験料＋教材費」で比べるのが基本です。そのうえで、就活・事務ならMOSや簿記、ITならITパスポートや基本情報、お金ならFPというふうに、行きたい仕事から逆算すると迷いにくくなります。3級のあとに2級がある資格は、そのぶん長く使えるので、表の「次の1手」も見ておくと選びやすいです。</p>
 <h2>料金の確認日と注意点</h2>
-<p>受験料は2026年12月1日に確認した金額です。ITパスポートと基本情報技術者は、IPAのシステム入れ替えのため2026年12月28日から一時休止し、2027年1月下旬に再開予定です。2027年度からは新しい試験制度になる予定なので、受ける時期によって範囲や受験料が変わる可能性があります。申し込む前に必ず各試験の公式サイトで最新情報を確認してください。</p>
-<p>出典の考え方：受験料は各試験実施団体の公表情報をもとに整理しています。簿記3級はネット試験のインターネット申込では事務手数料550円が別にかかる場合があります。MOSは科目ごとに受験料がかかります。</p>
-
-<p class="back"><a href="/">← 診断トップへ戻る</a>　<a href="/qualifications/">資格ガイドを見る →</a>　<a href="/university.html">大学生向けの記事を読む →</a></p>
-<p><small>更新日：2026年12月1日　※結果は進路検討の参考情報です。合格・就職・収入を保証するものではありません。</small></p>
+<p>受験料は2026年12月1日に確認した金額です。簿記3級はネット試験のインターネット申込で、事務手数料550円が別にかかる場合があります。MOSは科目ごとに受験料がかかります（合計目安は一般価格12,980円で計算。学生価格9,680円なら合計は約11,680〜13,680円）。受験料は各試験実施団体の公表情報をもとにしているので、申し込む前に各公式サイトで最新の金額を確認してください。</p>
+<details>
+<summary>教材費の根拠を見る（2026年12月20日確認、税込定価ベース）</summary>
+<ul>
+  <li>ITパスポート：教科書＋問題集型1,650〜2,200円＋過去問題集1,430〜1,540円</li>
+  <li>基本情報技術者：テキスト1,870〜2,420円＋過去問題集1,540円</li>
+  <li>日商簿記3級：教科書1,210円＋問題集1,210円（予想問題集を足すと増えます）</li>
+  <li>FP3級：教科書・問題集とも各1,650〜1,760円</li>
+  <li>宅建：教科書3,300円＋論点別過去問題集2,750円</li>
+  <li>TOEIC L&amp;R：公式問題集3,300〜3,630円＋単語集990円</li>
+  <li>MOS Excel Associate：対策テキスト＆問題集2,310〜2,750円、またはテキスト＋攻略問題集の組み合わせ</li>
+  <li>世界遺産検定3級：公式テキスト1,980円＋公式過去問題集1,485円</li>
+</ul>
+<p>出版社・公式ストア等の公表価格をもとに、版や組み合わせの違いを考えて範囲を広めに示しています。</p>
+</details>
+<p class="back"><a href="./">← 診断トップへ戻る</a>　<a href="qualifications/">資格ガイドを見る</a>　<a href="university.html">大学生向けの記事を読む</a></p>
+<p><small>更新日：2026年12月20日（受験料は2026年12月1日確認）　※結果は進路検討の参考情報です。合格・就職・収入を保証するものではありません。</small></p>
 </main>
-
 <script>
 (function(){
-  var table = document.getElementById('costTable');
-  var tbody = table.querySelector('tbody');
-  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
-
-  document.querySelectorAll('[data-filter]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('[data-filter]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
-      btn.setAttribute('aria-pressed','true');
-      var f = btn.getAttribute('data-filter');
-      rows.forEach(function(r){
-        r.style.display = (f === 'all' || (r.getAttribute('data-cat')||'').indexOf(f) !== -1) ? '' : 'none';
+  var tbody = document.querySelector('#costTable tbody');
+  var rows = Array.prototype.slice.call(tbody.rows);
+  rows.forEach(function(r, i){ r.dataset.i = i; });
+  var filter = 'all', sort = 'default';
+  var names = {'default':'もとの順', fee:'受験料が安い順', total:'合計目安が安い順', months:'期間が短い順', level:'難易度が低い順'};
+  var status = document.getElementById('status');
+  function render(){
+    var key = sort === 'default' ? 'i' : sort;
+    var list = rows.slice().sort(function(a, b){
+      return (a.dataset[key] - b.dataset[key]) || (a.dataset.i - b.dataset.i);
+    });
+    var n = 0;
+    list.forEach(function(r){
+      var show = filter === 'all' || r.dataset.cat.split(' ').indexOf(filter) > -1;
+      r.hidden = !show;
+      if (show) n++;
+      tbody.appendChild(r);
+    });
+    status.textContent = n + '件を表示中（' + names[sort] + '）';
+  }
+  function bind(attr, apply){
+    var btns = document.querySelectorAll('[' + attr + ']');
+    Array.prototype.forEach.call(btns, function(btn){
+      btn.addEventListener('click', function(){
+        Array.prototype.forEach.call(btns, function(b){ b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', 'true');
+        apply(btn.getAttribute(attr));
+        render();
       });
     });
-  });
-
-  document.querySelectorAll('[data-sort]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var key = btn.getAttribute('data-sort');
-      rows.sort(function(a,b){
-        return parseFloat(a.getAttribute('data-'+key)) - parseFloat(b.getAttribute('data-'+key));
-      });
-      rows.forEach(function(r){ tbody.appendChild(r); });
-    });
-  });
+  }
+  bind('data-filter', function(v){ filter = v; });
+  bind('data-sort', function(v){ sort = v; });
 })();
 </script>
 </body>
